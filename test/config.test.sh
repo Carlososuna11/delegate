@@ -541,11 +541,11 @@ test_lists_nothing_for_an_empty_or_missing_directory() {
 test_reads_the_provider_files_that_ship_with_the_tool() {
   local root path expected
   root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-  expected="$(printf '%s\n' deepseek opencode-go qwen)"
+  expected="$(printf '%s\n' deepseek explabs opencode-go qwen)"
   capture dg_config_providers "$root/providers.d"
-  assert_eq "$expected" "$OUT" "providers.d holds deepseek, opencode-go and qwen"
+  assert_eq "$expected" "$OUT" "providers.d holds deepseek, explabs, opencode-go and qwen"
 
-  for path in deepseek opencode-go qwen; do
+  for path in deepseek explabs opencode-go qwen; do
     capture dg_config_parse "$root/providers.d/$path" "$path"
     assert_eq 0 "$RC" "providers.d/$path parses"
     assert_contains "$OUT" $'key_dir\t~/.' "providers.d/$path points key_dir at ~/"
@@ -562,6 +562,9 @@ test_reads_the_provider_files_that_ship_with_the_tool() {
   # OpenCode Go answers a bearer token with 401 Missing API key.
   capture dg_config_parse "$root/providers.d/opencode-go" opencode-go
   assert_contains "$OUT" $'auth_env\tANTHROPIC_API_KEY' "opencode-go sends x-api-key"
+  # The :free suffix answers 429 past the daily allowance instead of spending credits.
+  capture dg_config_parse "$root/providers.d/explabs" explabs
+  assert_contains "$OUT" $'model\tdeepseek-v4.1-flash:free' "explabs defaults to a model that is never billed"
 }
 
 run_tests
