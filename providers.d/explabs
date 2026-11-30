@@ -1,0 +1,9 @@
+endpoint	https://api.experientiallabs.ai
+auth_env	ANTHROPIC_API_KEY
+key_dir	~/.config/explabs
+model	deepseek-v4.1-flash:free
+small_model	deepseek-v4.1-flash:free
+compact_window	200000
+timeout	1800
+caps	read,edit,bash,mcp,mcp-write
+residency	Experiential Labs gateway (free plan stores prompts, ZDR needs Pro)
