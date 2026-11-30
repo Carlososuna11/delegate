@@ -564,7 +564,8 @@ test_reads_the_provider_files_that_ship_with_the_tool() {
   assert_contains "$OUT" $'auth_env\tANTHROPIC_API_KEY' "opencode-go sends x-api-key"
   # The :free suffix answers 429 past the daily allowance instead of spending credits.
   capture dg_config_parse "$root/providers.d/explabs" explabs
-  assert_contains "$OUT" $'model\tdeepseek-v4.1-flash:free' "explabs defaults to a model that is never billed"
+  assert_contains "$OUT" $'auth_env\tANTHROPIC_API_KEY' "explabs sends x-api-key"
+  assert_contains "$OUT" $'\nmodel\tdeepseek-v4.1-flash:free\n' "explabs defaults to a model that is never billed"
 }
 
 run_tests
