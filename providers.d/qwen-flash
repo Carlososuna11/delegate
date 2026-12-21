@@ -1,0 +1,10 @@
+endpoint	https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic
+auth_env	ANTHROPIC_AUTH_TOKEN
+key_dir	~/.config/qwen
+model	deepseek-v4.1-flash
+small_model	deepseek-v4.1-flash
+context_tokens	1000000
+timeout	1800
+caps	read,edit,bash,mcp,mcp-write
+residency	Singapore (Alibaba Cloud)
+compact_window	200000

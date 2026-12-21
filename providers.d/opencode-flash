@@ -1,0 +1,10 @@
+endpoint	https://opencode.ai/inference/go
+auth_env	ANTHROPIC_API_KEY
+key_dir	~/.config/opencode-go
+model	deepseek-v4.1-flash
+small_model	deepseek-v4.1-flash
+context_tokens	1000000
+compact_window	200000
+timeout	1800
+caps	read,edit,bash,mcp,mcp-write
+residency	OpenCode Go gateway, DeepSeek zero retention until 2026-12-31 (Global region)
